@@ -2,10 +2,7 @@ package com.example.workoutmanager.entity;
 
 
 import com.example.workoutmanager.dto.ExerciseDTO;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,10 +20,14 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Workout {
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
-    @NotNull
-    public List<ExerciseDTO> exerciseList;
+
+    @OneToMany
+    (mappedBy = "workout",cascade = CascadeType.ALL, orphanRemoval = true)
+    public List<WorkoutExercise> exerciseList;
+
     public int totalDuration;
     @DateTimeFormat
     public LocalDateTime scheduledDateTime;
@@ -36,6 +37,4 @@ public class Workout {
     @UpdateTimestamp
     public LocalDateTime updatedDate;
 
-    public Workout(@NotNull List<ExerciseDTO> exerciseList, int totalDuration, LocalDateTime scheduledDateTime) {
-    }
 }
